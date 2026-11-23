@@ -1,0 +1,77 @@
+ОТЧЁТ ПО ЛАБОРАТОРНОЙ РАБОТЕ №5
+
+Тема: Автоматизированный сбор данных (Парсинг) и Тестирование на Python
+
+ЦЕЛЬ РАБОТЫ
+Изучить основы веб-парсинга, автоматического тестирования и работы
+с сетевыми запросами в экосистеме Python. Получить практические навыки
+работы с библиотеками requests и BeautifulSoup4.
+
+СТРУКТУРА ПРОЕКТА
+PTPM-VKI/
+  .gitignore
+  README.md
+  REPORT.txt
+  requirements.txt
+  src/
+    __init__.py
+    database.py       - Модуль 1: DatabaseRepository
+    parser.py         - Модуль 2: ForumParser
+  tests/
+    __init__.py
+    fixtures/
+      quotes_sample.html  - HTML-слепок для тестов парсера
+    test_database.py  - Тесты для БД (15 шт.)
+    test_parser.py    - Тесты для парсера (7 шт.)
+
+МОДУЛЬ 1: src/database.py
+Класс DatabaseRepository для работы с SQLite.
+Таблица comments:
+  id      INTEGER PRIMARY KEY
+  name    TEXT NOT NULL (<= 256 символов)
+  message TEXT NOT NULL (<= 8096 символов)
+Методы:
+  get_by_id(comment_id)      - возвращает dict или None
+  get_by_name(username)      - возвращает list[dict]
+  add(comment_id, username, message) - возвращает True, валидирует типы и длину
+  update(comment_id, new_message)    - True если обновлено, False если ID нет
+  delete(comment_id)         - True если удалено, False если ID нет
+
+МОДУЛЬ 2: src/parser.py
+Класс ForumParser для парсинга HTML.
+Методы:
+  parse_page(url)            - скачивает HTML через requests с User-Agent
+  parse_html(html)           - разбирает HTML через BeautifulSoup
+  save_to_db(parsed_data, repository) - сохраняет через repository.add
+Тесты работают с HTML-фикстурой, не зависят от сети.
+
+МОДУЛЬ 3: Тесты (unittest)
+test_database.py - 15 тестов:
+  add: успех, дубликат ID, длинное name, длинное message, неверный тип
+  get_by_id: найденная запись, отсутствующая (None)
+  get_by_name: несколько записей, пустой результат
+  update: успех, несуществующий ID (False), длинное message
+  delete: успех, несуществующий ID (False), неверный тип
+
+test_parser.py - 7 тестов:
+  parse_html возвращает все цитаты из фикстуры
+  корректно извлекает id, name, message
+  сохраняет HTML-разметку в message
+  fallback ID, если нет data-id
+  пропускает неполные блоки
+  save_to_db сохраняет все записи
+  save_to_db пропускает дубликаты
+
+ЗАПУСК
+  python -m pip install -r requirements.txt
+  python -m unittest discover -s tests
+
+РЕЗУЛЬТАТ
+  22 теста, OK.
+
+ВЫВОДЫ
+В ходе работы освоен веб-парсинг с requests + BeautifulSoup4,
+реализован слой работы с SQLite с валидацией данных,
+написаны модульные тесты на unittest (22 теста, все проходят).
+Тесты парсера не зависят от сети - используются HTML-фикстуры.
+Работа выполнена в соответствии с техническим заданием.
