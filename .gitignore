@@ -3,28 +3,27 @@
 venv/
 env/
 
-# Кэш Python
+
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 
-# Файлы PyCharm
 .idea/
 *.iml
 
-# Драйверы браузеров (Selenium)
+
 chromedriver.exe
 geckodriver.exe
 msedgedriver.exe
 drivers/
 
-# Базы данных (если есть)
+
 *.db
 *.sqlite
 *.sqlite3
 
-# Логи и системный мусор
+
 *.log
 .DS_Store
 Thumbs.db

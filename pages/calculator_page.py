@@ -12,6 +12,8 @@ class CalculatorPage:
         self._second_number_input = (By.CSS_SELECTOR, "input[ng-model='second'], input[ng-model='b']")
         self._operator_select = (By.CSS_SELECTOR, "select")
         self._result_label = (By.CSS_SELECTOR, "h2, .ng-binding, [ng-bind]")
+        # Добавляем локатор кнопки Go
+        self._go_button = (By.ID, "gobutton")
 
     def open(self, url: str):
         self.driver.get(url)
@@ -34,3 +36,8 @@ class CalculatorPage:
     def get_result(self) -> str:
         element = self.wait.until(EC.presence_of_element_located(self._result_label))
         return element.text
+
+
+    def click_go(self):
+        element = self.wait.until(EC.element_to_be_clickable(self._go_button))
+        element.click()
