@@ -6,26 +6,25 @@ from pages.calculator_page import CalculatorPage
 
 
 class TestCalculator(unittest.TestCase):
-    # @classmethod означает, что метод относится ко всему классу, а не к одному тесту
+
     @classmethod
     def setUpClass(cls):
-        # Этот код выполнится ОДИН РАЗ перед всеми тестами
+
         service = Service(ChromeDriverManager().install())
         cls.driver = webdriver.Chrome(service=service)
         cls.page = CalculatorPage(cls.driver)
-        # Открываем сайт ОДИН РАЗ
+
         cls.page.open("https://www.globalsqa.com/angularJs-protractor/SimpleCalculator/")
 
     @classmethod
     def tearDownClass(cls):
-        # Этот код выполнится ОДИН РАЗ после всех тестов
+
         cls.driver.quit()
 
     def setUp(self):
-        # Этот код выполняется ПЕРЕД КАЖДЫМ тестом.
-        # Мы просто обновляем страницу (F5), чтобы очистить поля от прошлого теста
+
         self.driver.refresh()
-        # Немного ждем, чтобы AngularJS перерисовал калькулятор
+
         import time
         time.sleep(1)
 
