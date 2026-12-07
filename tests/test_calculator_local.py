@@ -8,7 +8,7 @@ from pages.calculator_page import CalculatorPage
 
 class TestCalculatorLocal(unittest.TestCase):
     def setUp(self):
-        # Находим путь к нашему локальному HTML-файлу
+
         local_file = os.path.abspath(os.path.join(os.path.dirname(__file__), "calculator.html"))
         self.url = f"file://{local_file}"
 
@@ -16,7 +16,7 @@ class TestCalculatorLocal(unittest.TestCase):
         service = Service(ChromeDriverManager().install())
         self.driver = webdriver.Chrome(service=service)
 
-        # Создаем Page Object и открываем страницу
+
         self.page = CalculatorPage(self.driver)
         self.page.open(self.url)
 
