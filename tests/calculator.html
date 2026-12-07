@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>Simple Calculator</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <script>
+        var app = angular.module('myApp', []);
+        app.controller('calcCtrl', function($scope) {
+            $scope.first = null;
+            $scope.second = null;
+            $scope.operator = '+';
+            $scope.result = null;
+            $scope.calculate = function() {
+                var a = parseFloat($scope.first) || 0;
+                var b = parseFloat($scope.second) || 0;
+                switch($scope.operator) {
+                    case '+': $scope.result = a + b; break;
+                    case '-': $scope.result = a - b; break;
+                    case '*': $scope.result = a * b; break;
+                    case '/': $scope.result = b === 0 ? 'null' : a / b; break;
+                    case '**': $scope.result = Math.pow(a, b); break;
+                }
+            };
+        });
+    </script>
+</head>
+<body ng-controller="calcCtrl">
+    <div style="padding: 20px;">
+        <input type="text" ng-model="first" placeholder="First number">
+        <select ng-model="operator">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+            <option value="**">**</option>
+        </select>
+        <input type="text" ng-model="second" placeholder="Second number">
+        <button id="gobutton" ng-click="calculate()">Go</button>
+        <h2 class="ng-binding">{{result}}</h2>
+    </div>
+</body>
+</html>
